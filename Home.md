@@ -1,7 +1,24 @@
 # 1.UI界面
+利用Swing控件实现界面  
 ![](https://github.com/ddzhang2020/image/blob/main/chatUI.png)
-# 2.使用Socket编程实现数据的交互需要经历以下几个步骤：
-1) 创建Socket:
-   Socket socket = new Socket("host",port);
-
-  2、打开IO流
+# 2.Socket
+Socket是网络编程中最基本的通信接口，常用的网络辅助类，比如URL等之类，其底层还是基于Socket来实现的。
+而Socket，形象来说，就是连接通信的两端，比如这样 S<==>S，中间的通道就是网络了。   
+使用Socket编程实现数据的交互需要经历以下几个步骤：
+1. 创建Socket:  
+Socket socket = new Socket("host",port);  
+2. 打开IO流：     
+PrintWriter out = new PrintWriter(socket.getOutputStream(),true);//输出流   
+BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))//输入流      
+注:socket属于服务器，那么socket的方法getOutputStream就是向客户端输出数据，getInputStream获取客户端传过来的数据   
+3. 进行数据的交互   
+ out.print();        
+ in.read();  
+4. 关闭Socket   
+  socket.close();
+# 3.服务器端和客户端
+* 服务器：Server 端主要是利用ServerSocket的accept方法来等待客户端的连接，如果客户一直没有连接，则会在这里等待，直到客户端请求到来。
+* 客户端：就是一个Socket，当客户端请求到来的时候，accept会返回一个Socket对象， 这就是S<==>S中的左边那个S了，可以利用其InputStream和OutputStream来进行读写了，读就是接收信息，而写就是回复信息。   
+客户端定义一个连接的地址和端口，地址表明是网络中哪一台主机，而端口则表明了是主机中的那个应用程序，很显然就是上面Server这个应用，因为其定义了其等待监听的端口就是9999。当创建了一个Socket对象，并指定了地址和端口的时候，其实就已经发送了一个请求去对应的Server，请求连接，而如果连接成功，就可以继续下去，不然直接抛出异常。当然，这里连接成功，必须是Server先在监听了。
+# 疑问
+1. 是两个客户端之间的通信？
