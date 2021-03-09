@@ -1,7 +1,8 @@
 # UI界面
 利用Swing控件实现界面  
 ![](https://github.com/ddzhang2020/image/blob/main/chatUI.png)
-* JTextArea:允许用户输入多行文本信息  
+* JTextArea:允许用户输入多行文本信息    
+* JTextField 是一个轻量级组件，它允许编辑单行文本。   
 # 通信
 ## 1. Socket
 Socket是网络编程中最基本的通信接口，常用的网络辅助类，比如URL等之类，其底层还是基于Socket来实现的。      
