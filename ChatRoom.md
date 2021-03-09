@@ -1,6 +1,7 @@
 # UI界面
 利用Swing控件实现界面  
-![](https://github.com/ddzhang2020/image/blob/main/chatUI.png)
+![](https://github.com/ddzhang2020/image/blob/main/chatUI.png)    
+* JFrame：顶层容器，设计窗口界面
 * JTextArea：允许用户输入多行文本信息    
 * JTextField：是一个轻量级组件，它允许编辑单行文本，用来发送的消息。
 * JButton：发送按钮，需要注册监听事件
