@@ -21,6 +21,9 @@ BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStre
 * 服务器：Server 端主要是利用ServerSocket的accept方法来等待客户端的连接，如果客户一直没有连接，则会在这里等待，直到客户端请求到来。
 * 客户端：就是一个Socket，当客户端请求到来的时候，accept会返回一个Socket对象， 这就是S<==>S中的左边那个S了，可以利用其InputStream和OutputStream来进行读写了，读就是接收信息，而写就是回复信息。   
 客户端定义一个连接的地址和端口，地址表明是网络中哪一台主机，而端口则表明了是主机中的那个应用程序，很显然就是上面Server这个应用，因为其定义了其等待监听的端口就是9999。当创建了一个Socket对象，并指定了地址和端口的时候，其实就已经发送了一个请求去对应的Server，请求连接，而如果连接成功，就可以继续下去，不然直接抛出异常。当然，这里连接成功，必须是Server先在监听了。    
-![](https://github.com/ddzhang2020/image/blob/main/socket(TCP).png)
+![](https://github.com/ddzhang2020/image/blob/main/socket(TCP).png)    
+# 4.多线程  
+如果是单线程，聊天的发送和接收必须有顺序，为了更符合常规，采用多线程实现发送和接收数据。
+
 # 疑问
 1. 是两个客户端之间的通信？
