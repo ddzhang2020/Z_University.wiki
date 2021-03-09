@@ -30,3 +30,4 @@ BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStre
 
 # 疑问
 1. 是两个客户端之间的通信？
+* 目的端口号+发送消息，经过服务器进行转发
