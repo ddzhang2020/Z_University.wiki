@@ -29,7 +29,10 @@ BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStre
 ![](https://github.com/ddzhang2020/image/blob/main/socket(TCP).png)    
 # 多线程  
 如果是单线程，聊天的发送和接收必须有顺序，为了更符合常规，采用多线程实现发送和接收数据。
-
+# 两个客户端进行通信
+* 服务器完成信息转发
+1. 把服务器得到的每个socket和客户端保存在Hashmap，用客户的ID标识该socket    
+2. 当服务器和某个客户端形成一个连接时（socket），服务器端就单开一个线程，让这个线程与该客户端通信  
 # 疑问
 1. 是两个客户端之间的通信？
 * 目的端口号+发送消息，经过服务器进行转发
