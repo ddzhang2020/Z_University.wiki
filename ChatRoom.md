@@ -40,16 +40,20 @@ BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStre
 # 具体实现（多客户端聊天）：
 1. 创建客户端窗口     
 * 要求文本域区域不能编辑     
-jta.setEditable(false);    
+jta.setEditable(false);     
+* 文本域有滚动条，可显示更多的聊天消息   
+`//The JScrollPane panel is a panel with scroll bars`     
+    `private JScrollPane jsp = new JScrollPane(jta); `  
 * 按回车或者“send”按钮都能发送消息     
 对输入消息的文本框和"send"按钮注册相同的按钮    
-2. 创建服务器端窗口，与客户端相连  
+2. 创建服务器端窗口，与客户端相连   
+* 文本域有滚动条，可显示更多的聊天消息   
+`//The JScrollPane panel is a panel with scroll bars`     
+    `private JScrollPane jsp = new JScrollPane(jta); `    
 * 使用集合管理多个连接上服务器的客户端，每个客户端连接成功都会在集合中增加一个相应的对象     
 `cclist.add(new ClientConn(s, jta, isStart, cclist));`
-* 服务器接收同一客户端的多条消息  
-* 把收到的消息转发给除发送消息的客户端以外的其他所有客户端    
-    
-traverse cclist,call the send method on each client
+* 迭代器遍历已连接客户端集合，把收到的消息转发给除发送消息的客户端以外的其他所有客户端    
+    `//traverse cclist,call the send method on each client`
 
                 Iterator<ClientConn> ico = cclist.iterator();
 
@@ -64,4 +68,5 @@ traverse cclist,call the send method on each client
                     }
 
                 }
-
+  
+* 
