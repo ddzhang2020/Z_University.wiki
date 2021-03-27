@@ -66,9 +66,10 @@ dis.readUTF()；
 * 建立通信
 1. 创建ServerSocket:  
 ServerSocket ss = new ServerSocket(port);    
-Socket s = ss.accept();
+Socket s = ss.accept();     
+cclist.add(new ClientConn(s, jta, isStart, cclist));    
 * 设置isStart变量作为服务器是否开启的标志，同时作为监听客户端连接请求和等待客户端发送消息的循环条件，避免永真循环
-* 
+* 创建一个ArrayList集合，
 2. 打开IO流：     
 DataOutputStream dos = new DataOutputStream(s.getOutputStream());//输出流     
 DataInputStream dis = new DataInputStream(s.getInputStream());//输入流   
