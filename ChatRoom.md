@@ -27,28 +27,58 @@ BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStre
 * 客户端：就是一个Socket，当客户端请求到来的时候，accept会返回一个Socket对象， 这就是S<==>S中的左边那个S了，可以利用其InputStream和OutputStream来进行读写了，读就是接收信息，而写就是回复信息。   
 客户端定义一个连接的地址和端口，地址表明是网络中哪一台主机，而端口则表明了是主机中的那个应用程序，很显然就是上面Server这个应用，因为其定义了其等待监听的端口就是9999。当创建了一个Socket对象，并指定了地址和端口的时候，其实就已经发送了一个请求去对应的Server，请求连接，而如果连接成功，就可以继续下去，不然直接抛出异常。当然，这里连接成功，必须是Server先在监听了。    
 ![](https://github.com/ddzhang2020/image/blob/main/socket(TCP).png)    
-# 多线程  
-如果是单线程，聊天的发送和接收必须有顺序，为了更符合常规，采用多线程实现发送和接收数据。
+
 # 两个客户端进行通信
 * 服务器完成信息转发
 1. 把服务器得到的每个socket和客户端保存在Hashmap，用客户的ID标识该socket    
 2. 当服务器和某个客户端形成一个连接时（socket），服务器端就单开一个线程，让这个线程与该客户端通信  
 
 # 具体实现（多客户端聊天）：
-### 窗口
+## 窗口
 * 要求文本域区域不能编辑     
 jta.setEditable(false);   
 * JScrollPane面板带有滚动条，可显示大于面板窗口大小的界面，但只能放置一个组件         
 将JTextArea置于JScrollPane面板中，使文本域可显示更多的聊天消息   
 `//The JScrollPane panel is a panel with scroll bars`     
     `private JScrollPane jsp = new JScrollPane(jta); ` 
-### 1. 创建客户端     
+## 通信
+![](https://github.com/ddzhang2020/image/blob/main/socket(TCP).png) 
+### 创建客户端     
+* 初始化客户端窗口     
+* 对输入消息的文本框和"send"按钮注册相同的监听器，使得按回车或者“send”按钮都能发送消息   
+判断输入内容是否为空，若为空则不发送
+* 建立通信
+1. 创建Socket:  
+Socket socket = new Socket("host",port); //指定服务器主机号和端口号
+* 设置isConn变量作为是否连接的标志，同时作为客户端等待接收服务器端消息的循环条件，避免永真循环
+2. 打开IO流：     
+DataOutputStream dos = new DataOutputStream(s.getOutputStream());//输出流     
+DataInputStream dis = new DataInputStream(s.getInputStream());//输入流   
+3. 进行数据的交互    
+dos.writeUTF(sm);     
+dis.readUTF()；  
+* 通过监听器将发送的消息显示在文本域中，并将文本框内容清空   
+* 接收消息通过一个多线程类，为每一个客户端创建一个接收消息的线程，互不干扰，并将接收到的消息显示在文本域中
+4. 关闭Socket   
+ socket.close();         
+### 创建服务器端      
+* 初始化服务器窗口  
+* 建立通信
+1. 创建ServerSocket:  
+ServerSocket ss = new ServerSocket(port);    
+Socket s = ss.accept();
+* 设置isStart变量作为服务器是否开启的标志，同时作为监听客户端连接请求和等待客户端发送消息的循环条件，避免永真循环
 * 
-* 按回车或者“send”按钮都能发送消息     
-对输入消息的文本框和"send"按钮注册相同的按钮    
-### 2. 创建服务器端，与客户端相连   
-* 文本域有滚动条，可显示更多的聊天消息   
-   
+2. 打开IO流：     
+DataOutputStream dos = new DataOutputStream(s.getOutputStream());//输出流     
+DataInputStream dis = new DataInputStream(s.getInputStream());//输入流   
+3. 进行数据的交互    
+dos.writeUTF(sm);     
+dis.readUTF()；  
+* 通过监听器将发送的消息显示在文本域中，并将文本框内容清空   
+* 接收消息通过一个多线程类，为每一个客户端创建一个接收消息的线程，互不干扰，并将接收到的消息显示在文本域中
+4. 关闭Socket   
+ socket.close();    
 * 使用集合管理多个连接上服务器的客户端，每个客户端连接成功都会在集合中增加一个相应的对象     
 `cclist.add(new ClientConn(s, jta, isStart, cclist));`
 * 迭代器遍历已连接客户端集合，把收到的消息转发给除发送消息的客户端以外的其他所有客户端    
