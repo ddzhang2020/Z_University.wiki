@@ -71,7 +71,7 @@ ServerSocket ss = new ServerSocket(port);
 Socket s = ss.accept();         
 * 设置isStart变量作为服务器是否开启的标志，同时作为监听客户端连接请求和等待客户端发送消息的循环条件，避免永真循环
 * 创建一个ArrayList集合，使用集合管理多个连接上服务器的客户端，每个客户端连接成功都会在集合中增加一个相应的对象，并在文本域中显示相应的提示消息   
-`cclist.add(new ClientConn(s, jta, isStart, cclist));`
+`cclist.add(new ClientConn(s, jta, isStart, cclist));`      
 `jta.append("一个客户端连接服务器：" + s.getInetAddress() + "/" + s.getPort() + "\n");`
 2. 打开IO流：     
 DataOutputStream dos = new DataOutputStream(s.getOutputStream());//输出流     
