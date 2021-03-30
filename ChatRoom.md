@@ -104,7 +104,8 @@ FileWriter 类从 OutputStreamWriter 类继承而来。该类按字符向流中�
  socket.close();    
 ## 消息显示在左右两侧   
 * 由于ScroolPane面板只能添加一个组件，考虑添加一个JPanel面板，面板格局设置为GridLayout，行设为0，列设为2   
-* 将收发的消息内容显示在JLable组件上 ，在面板上动态加载JLable  
+* 将收发的消息内容显示在JLable组件上 ，在面板上动态加载JLable    
+* 动态加载  
 1. repaint()方法是重绘，而validate()是重载，一般来说，从一个容器中删除某个组件需要调用repaint()，而把某个组件添加到某一容器中，则需调用validate()。 
 2. Swing中事件处理和绘画代码都在一个单独的线程中执行，这个线程就叫做事件分发线程。这就确保了事件处理器都能串行的执行，并且绘画过程不会被事件打断。     
 SwingUtilities类提供了两个方法：invokeLate和invoteAndWait，它们都使事件派发线程上的可运行对象排队。当可运行 对象排在事件派发队列的队首时，就调用其run方法。其效果是允许事件派发线程调用另一个线程中的任意一个代码块      
@@ -126,8 +127,12 @@ SwingUtilities类提供了两个方法：invokeLate和invoteAndWait，它们都�
                 });`
    
 
-`SwingUtilities.invokeLater(new Runnable(){`
-            `public void run() {`
-                `pLable.setVisible(true);`
-            `}`
-        `});`
+`SwingUtilities.invokeLater(new Runnable(){
+
+            public void run() {
+
+                pLable.setVisible(true);
+
+            }
+
+        });`
