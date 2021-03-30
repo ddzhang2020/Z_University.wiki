@@ -32,7 +32,9 @@ BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStre
 * 服务器完成信息转发
 1. 把服务器得到的每个socket和客户端保存在Hashmap，用客户的ID标识该socket    
 2. 当服务器和某个客户端形成一个连接时（socket），服务器端就单开一个线程，让这个线程与该客户端通信  
-
+     
+     
+2021.3.2
 # 具体实现（多客户端聊天）：
 ## 窗口
 * 要求文本域区域不能编辑     
@@ -66,22 +68,19 @@ dis.readUTF()；
 * 建立通信
 1. 创建ServerSocket:  
 ServerSocket ss = new ServerSocket(port);    
-Socket s = ss.accept();     
-cclist.add(new ClientConn(s, jta, isStart, cclist));    
+Socket s = ss.accept();         
 * 设置isStart变量作为服务器是否开启的标志，同时作为监听客户端连接请求和等待客户端发送消息的循环条件，避免永真循环
-* 创建一个ArrayList集合，
+* 创建一个ArrayList集合，使用集合管理多个连接上服务器的客户端，每个客户端连接成功都会在集合中增加一个相应的对象，并在文本域中显示相应的提示消息   
+`cclist.add(new ClientConn(s, jta, isStart, cclist));`
+`jta.append("一个客户端连接服务器：" + s.getInetAddress() + "/" + s.getPort() + "\n");`
 2. 打开IO流：     
 DataOutputStream dos = new DataOutputStream(s.getOutputStream());//输出流     
 DataInputStream dis = new DataInputStream(s.getInputStream());//输入流   
 3. 进行数据的交互    
 dos.writeUTF(sm);     
 dis.readUTF()；  
-* 通过监听器将发送的消息显示在文本域中，并将文本框内容清空   
-* 接收消息通过一个多线程类，为每一个客户端创建一个接收消息的线程，互不干扰，并将接收到的消息显示在文本域中
-4. 关闭Socket   
- socket.close();    
-* 使用集合管理多个连接上服务器的客户端，每个客户端连接成功都会在集合中增加一个相应的对象     
-`cclist.add(new ClientConn(s, jta, isStart, cclist));`
+* 集合中添加的对象是一个多线程类的对象，即服务器给每个客户端都创建一个独立的线程用来接收客户端发来的消息、转发消息并写入聊天记录文本文档    
+* 每接收到一条消息就显示在文本域中    
 * 迭代器遍历已连接客户端集合，把收到的消息转发给除发送消息的客户端以外的其他所有客户端    
     `//traverse cclist,call the send method on each client`
 
@@ -101,5 +100,8 @@ dis.readUTF()；
   
 * 聊天记录保存  
 服务器端创建一个文本文件，使用FileWriter类将每次接收到的客户端消息写入该文本文件   
-FileWriter 类从 OutputStreamWriter 类继承而来。该类按字符向流中写入数据。   
+FileWriter 类从 OutputStreamWriter 类继承而来。该类按字符向流中写入数据。    
+4. 关闭Socket   
+ socket.close();    
+
 
