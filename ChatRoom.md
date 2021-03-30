@@ -1,3 +1,4 @@
+2021.2.26
 # UI界面
 利用Swing控件实现界面  
 ![](https://github.com/ddzhang2020/image/blob/main/chatUI.png)    
@@ -27,14 +28,13 @@ BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStre
 * 客户端：就是一个Socket，当客户端请求到来的时候，accept会返回一个Socket对象， 这就是S<==>S中的左边那个S了，可以利用其InputStream和OutputStream来进行读写了，读就是接收信息，而写就是回复信息。   
 客户端定义一个连接的地址和端口，地址表明是网络中哪一台主机，而端口则表明了是主机中的那个应用程序，很显然就是上面Server这个应用，因为其定义了其等待监听的端口就是9999。当创建了一个Socket对象，并指定了地址和端口的时候，其实就已经发送了一个请求去对应的Server，请求连接，而如果连接成功，就可以继续下去，不然直接抛出异常。当然，这里连接成功，必须是Server先在监听了。    
 ![](https://github.com/ddzhang2020/image/blob/main/socket(TCP).png)    
-
 # 两个客户端进行通信
 * 服务器完成信息转发
 1. 把服务器得到的每个socket和客户端保存在Hashmap，用客户的ID标识该socket    
-2. 当服务器和某个客户端形成一个连接时（socket），服务器端就单开一个线程，让这个线程与该客户端通信  
+2.  
      
      
-2021.3.2
+2021.3.22
 # 具体实现（多客户端聊天）：
 ## 窗口
 * 要求文本域区域不能编辑     
@@ -79,9 +79,9 @@ DataInputStream dis = new DataInputStream(s.getInputStream());//输入流
 3. 进行数据的交互    
 dos.writeUTF(sm);     
 dis.readUTF()；  
-* 集合中添加的对象是一个多线程类的对象，即服务器给每个客户端都创建一个独立的线程用来接收客户端发来的消息、转发消息并写入聊天记录文本文档    
-* 每接收到一条消息就显示在文本域中    
-* 迭代器遍历已连接客户端集合，把收到的消息转发给除发送消息的客户端以外的其他所有客户端    
+* 集合中添加的对象是一个多线程类的对象，当服务器和某个客户端形成一个连接时（socket），服务器端就单开一个线程，让这个线程与该客户端通信    
+* 接收：每接收到一条消息就显示在文本域中    
+* 转发：迭代器遍历已连接客户端集合，把收到的消息转发给除发送消息的客户端以外的其他所有客户端    
     `//traverse cclist,call the send method on each client`
 
                 Iterator<ClientConn> ico = cclist.iterator();
@@ -98,10 +98,26 @@ dis.readUTF()；
 
                 }
   
-* 聊天记录保存  
-服务器端创建一个文本文件，使用FileWriter类将每次接收到的客户端消息写入该文本文件   
+* 聊天记录保存：服务器端创建一个文本文件，使用FileWriter类将每次接收到的客户端消息写入该文本文件     
 FileWriter 类从 OutputStreamWriter 类继承而来。该类按字符向流中写入数据。    
 4. 关闭Socket   
  socket.close();    
+## 消息显示在左右两侧   
+* 由于ScroolPane面板只能添加一个组件，考虑添加一个JPanel面板，面板格局设置为GridLayout，行设为0，列设为2   
+* 将收发的消息内容显示在JLable组件上 ，在面板上动态加载JLable    
+` `  
+` 
 
+SwingUtilities.invokeLater(new Runnable() {
 
+                    public void run() {
+
+                        pLable.add(new JLabel("  "));
+
+                        pLable.add(new JLabel(time + "     " + sm));
+
+                        pLable.validate();
+                        pLable.repaint();
+                    }
+                });`
+   
