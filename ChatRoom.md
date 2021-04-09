@@ -151,6 +151,6 @@ SwingUtilities类提供了两个方法：invokeLate和invoteAndWait，它们都�
 1. 输入流或者输出流只要一者关闭，两个流以及socket都不可以用了。    
 2. 最好的做法是，要关闭则一起关闭：   
 如：   
-`inA.close();   `
-`outA.close();   `
-`socket.close();`   
+`inA.close();   `     
+`outA.close();   `     
+`socket.close();`       
