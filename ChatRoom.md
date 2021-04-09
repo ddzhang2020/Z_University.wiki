@@ -148,7 +148,7 @@ SwingUtilities类提供了两个方法：invokeLate和invoteAndWait，它们都�
   * revalidate()：告诉布局管理器重新计算布局(添加组件时这是必需的)。对组件进行验证，比如一个panel，当你remove掉panel里面的一个组件时，当你调用revalidate方法后，panel的布局会把剩下来的组件重新布局一次。并不是马上改变组件大小[/color],而是标记该组件需要改变大小,这样就避免了多个组件都要改变大小时带来的重复计算,在javax.swing.JComponent中定义的。    
     
 ### 关闭流和连接
-1. 输入流或者输出流只要一者关闭，两个流以及socket都不可以用了。    
+1. Java的socket是一个全双工套接字，任何的输入流或输出流的close()都会造成Socket关闭，即输入流或者输出流只要一者关闭，两个流以及socket都不可以用了。    
 2. 最好的做法是，要关闭则一起关闭：   
 如：   
 `inA.close();   `     
