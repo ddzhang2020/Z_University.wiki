@@ -137,3 +137,20 @@ SwingUtilities类提供了两个方法：invokeLate和invoteAndWait，它们都�
             }
 
         });`
+       
+2021.4.2
+# 改进  
+### 消息左右显示  
+* 将加载label的panel容器的格局设置为固定行数一列的gridLayout布局
+* 组件重加载常用方法：
+  * repaint()：repaint 对组件进行重绘，比如一个panel，当你remove掉panel里面的一个组件时，你必须调用repaint方法才能对panel进行重绘，进行刷新，你想要删除的组件才能在界面上消失。告诉Swing窗口的区域很脏(这是擦除被removeAll()删除的旧孩子的图像所必需的)。     
+  * validate()：在Swing中创建Component时，它不是valid有效的属性false。当一个组件的宽度，高度，位置和东西已经确定时，该组件被认为是有效的。这通常通过validate()直接或间接调用他们的方法来完成。当我们调用validate()容器时，它将通过调用它的doLayout()方法来验证容器（如果它是无效的），通常会调用它LayoutManager。现在，放置在此容器上的每个子项将以递归方式进行验证，以便整个树将被布局并且将变为有效。 validate()方法一旦被调用就立刻改变该容器内所有组件的大小在java.awt.Container中定义的。     
+  * revalidate()：告诉布局管理器重新计算布局(添加组件时这是必需的)。对组件进行验证，比如一个panel，当你remove掉panel里面的一个组件时，当你调用revalidate方法后，panel的布局会把剩下来的组件重新布局一次。并不是马上改变组件大小[/color],而是标记该组件需要改变大小,这样就避免了多个组件都要改变大小时带来的重复计算,在javax.swing.JComponent中定义的。    
+    
+### 关闭流和连接
+1. 输入流或者输出流只要一者关闭，两个流以及socket都不可以用了。    
+2. 最好的做法是，要关闭则一起关闭：   
+如：   
+`inA.close();   `
+`outA.close();   `
+`socket.close();`   
